@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صانع القرار العادل - منصة التحكيم الذكية المتكاملة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #7209b7;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --gray: #6c757d;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 16px;
+            --gradient: linear-gradient(135deg, #4361ee, #3a0ca3, #7209b7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            width: 120px;
+            height: 120px;
+            line-height: 120px;
+            border-radius: 50%;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            animation: pulse 3s infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-glow {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: var(--gradient);
+            border-radius: 50%;
+            z-index: 0;
+            opacity: 0.7;
+            filter: blur(15px);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { opacity: 0.5; transform: scale(1); }
+            to { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); }
+            50% { transform: scale(1.08); box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4); }
+            100% { transform: scale(1); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); }
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            margin-bottom: 0.8rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .tool-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--gradient);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .tool-icon {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 1.8rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .tool-card:hover .tool-icon {
+            transform: scale(1.2);
+            color: var(--accent);
+        }
+
+        .tool-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            text-align: center;
+            border-bottom: 3px solid var(--light);
+            padding-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .tool-description {
+            margin-bottom: 2rem;
+            color: var(--gray);
+            flex-grow: 1;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        textarea, input, select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: var(--radius);
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            background: #f9f9f9;
+        }
+
+        textarea {
+            min-height: 160px;
+            resize: vertical;
+        }
+
+        textarea:focus, input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.2);
+            background: white;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 1.2rem 2.5rem;
+            border-radius: var(--radius);
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(to right, var(--gray), #5a6268);
+        }
+
+        .result-container {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: var(--light);
+            border-radius: var(--radius);
+            border-left: 6px solid var(--primary);
+            display: none;
+            animation: fadeIn 0.6s ease;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-title {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 800;
+        }
+
+        .result-content {
+            font-size: 1.15rem;
+            line-height: 1.9;
+        }
+
+        .winner {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: var(--radius);
+            margin: 1.5rem 0;
+            animation: pulse 2s infinite;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            border: 3px dashed var(--accent);
+        }
+
+        .group {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: var(--radius);
+            border-left: 5px solid var(--success);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .group-title {
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+            color: var(--secondary);
+            font-size: 1.3rem;
+        }
+
+        .criteria-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .criteria-item:last-child {
+            border-bottom: none;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 5rem;
+            padding: 2.5rem;
+            color: var(--gray);
+            border-top: 1px solid #ddd;
+            background: white;
+            border-radius: 25px 25px 0 0;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .featured-section {
+            background: white;
+            border-radius: var(--radius);
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--gradient);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2.5rem;
+            color: var(--secondary);
+            text-align: center;
+            font-weight: 800;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 4px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            background: #f9f9f9;
+            border-radius: var(--radius);
+            transition: all 0.4s ease;
+            border: 1px solid #eee;
+        }
+
+        .feature:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            background: white;
+        }
+
+        .feature i {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 1.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover i {
+            transform: scale(1.2);
+            color: var(--accent);
+        }
+
+        .feature h3 {
+            margin-bottom: 1.2rem;
+            color: var(--dark);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .timer-display {
+            font-size: 4rem;
+            text-align: center;
+            margin: 2rem 0;
+            font-weight: 800;
+            color: var(--accent);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: pulse 2s infinite;
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(67, 97, 238, 0.1);
+            width: 100%;
+            display: block;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .timer-controls .btn {
+            flex: 1;
+            border-radius: var(--radius);
+            margin-top: 0;
+            max-width: 200px;
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .certificate {
+            border: 4px solid gold;
+            padding: 3rem;
+            text-align: center;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+            margin: 2rem 0;
+            background: linear-gradient(135deg, #fff9e6, #ffffff);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .certificate h2 {
+            color: #b8860b;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            font-weight: 800;
+        }
+
+        .certificate h3 {
+            color: var(--secondary);
+            margin: 2rem 0;
+            font-size: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 215, 0, 0.15);
+            border-radius: var(--radius);
+            font-weight: 700;
+        }
+
+        .certificate p {
+            margin: 1.2rem 0;
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            opacity: 0;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: var(--radius);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        /* التصحيح المطلوب - محاذاة العناصر في قسم تقسيم المجموعات */
+        .division-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            text-align: center; /* محاذاة النص في المنتصف */
+        }
+
+        .division-controls .input-group {
+            margin-bottom: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* محاذاة العناصر في المنتصف */
+        }
+
+        .division-controls .input-group label {
+            text-align: center; /* محاذاة التسميات في المنتصف */
+            width: 100%;
+        }
+
+        .division-controls .input-group input {
+            max-width: 200px; /* تحديد عرض مناسب للحقول */
+            text-align: center; /* محاذاة النص في المنتصف داخل حقول الإدخال */
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center; /* محاذاة في المنتصف بدلاً من النهاية */
+            text-align: center; /* محاذاة النص في المنتصف */
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+            justify-content: center; /* محاذاة خيارات الراديو في المنتصف */
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timer-display {
+                font-size: 3rem;
+            }
+            
+            .certificate {
+                padding: 2rem;
+            }
+            
+            .certificate h2 {
+                font-size: 2rem;
+            }
+            
+            .certificate h3 {
+                font-size: 1.6rem;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .radio-group {
+                flex-direction: column;
+                align-items: center; /* محاذاة في المنتصف بدلاً من النهاية */
+            }
+            
+            .timer-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .timer-controls .btn {
+                max-width: 100%;
+                width: 100%;
+            }
+            
+            .division-controls .input-group input {
+                max-width: 100%; /* السماح للحقول بأخذ العرض الكامل على الشاشات الصغيرة */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo-glow"></div>
+            <div class="logo">
+                <i class="fas fa-balance-scale"></i>
+            </div>
+        </div>
+        <h1>صانع القرار العادل</h1>
+        <p class="subtitle">منصة التحكيم الذكية المتكاملة لمسابقات عادلة وشفافة - جميع الأدوات المتقدمة في مكان واحد</p>
+    </header>
+
+    <div class="container">
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number">6</span>
+                <span class="stat-label">أدوات متكاملة</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">مجاني بالكامل</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">⚡</span>
+                <span class="stat-label">يعمل بدون إنترنت</span>
+            </div>
+        </div>
+
+        <section class="featured-section">
+            <h2 class="section-title">أدوات التحكيم الذكية المتكاملة</h2>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-random"></i>
+                    </div>
+                    <h3 class="tool-title">سحب الأسماء العشوائي</h3>
+                    <p class="tool-description">أداة محايدة متقدمة لسحب الأسماء بشكل عشوائي مع إمكانية استبعاد متسابقين، تحديد عدد الفائزين، وتأثيرات بصرية مبهرة.</p>
+                    
+                    <div class="input-group">
+                        <label for="names">أدخل قائمة الأسماء (كل اسم في سطر):</label>
+                        <textarea id="names" placeholder="أحمد
+فاطمة
+خالد
+سارة"></textarea>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="winnersCount">عدد الفائزين المطلوب:</label>
+                        <input type="number" id="winnersCount" min="1" value="1">
+                    </div>
+                    
+                    <button class="btn" onclick="drawWinners()">إجراء السحب العشوائي</button>
+                    <button class="btn btn-secondary" onclick="clearNames()">مسح القائمة</button>
+                    
+                    <div id="nameResult" class="result-container">
+                        <div class="result-title">
+                            <span>نتائج السحب العشوائي</span>
+                            <button onclick="copyResults('nameResult')" style="background: none; border: none; color: var(--primary); cursor: pointer;">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="result-content" id="nameResultContent"></div>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3 class="tool-title">معايير التقييم الذكية</h3>
+                    <p class="tool-description">أنشئ معايير تقييم موضوعية متكاملة وجاهزة لأنواع مختلفة من المسابقات بدرجات وأوزان متوازنة واحترافية.</p>
+                    
+                    <div class="input-group">
+                        <label for="competitionType">نوع المسابقة:</label>
+                        <select id="competitionType">
+                            <option value="art">مسابقة فنية / إبداعية</option>
+                            <option value="science">مسابقة علمية / بحثية</option>
+                            <option value="sports">مسابقة رياضية / بدنية</option>
+                            <option value="tech">مسابقة تقنية / برمجة</option>
+                            <option value="presentation">مسابقة عروض تقديمية</option>
+                            <option value="custom">معايير مخصصة</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group" id="customCriteriaContainer" style="display: none;">
+                        <label for="customCriteria">أدخل معايير مخصصة (كل معيار في سطر):</label>
+                        <textarea id="customCriteria" placeholder="الإبداع
+الجودة
+الالتزام بالوقت"></textarea>
+                    </div>
+                    
+                    <button class="btn" onclick="generateCriteria()">إنشاء معايير التقييم</button>
+                    
+                    <div id="criteriaResult" class="result-container">
+                        <div class="result-title">
+                            <span>معايير التقييم المقترحة</span>
+                            <button onclick="copyResults('criteriaResult')" style="background: none; border: none; color: var(--primary); cursor: pointer;">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="result-content" id="criteriaResultContent"></div>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-object-group"></i>
+                    </div>
+                    <h3 class="tool-title">تقسيم المجموعات المتوازن</h3>
+                    <p class="tool-description">قسم المتسابقين إلى مجموعات متوازنة ومتنوعة مع تحديد عدد المجموعات أو حجم كل مجموعة بشكل ذكي وعادل.</p>
+                    
+                    <div class="input-group">
+                        <label for="groupNames">أدخل قائمة الأسماء (كل اسم في سطر):</label>
+                        <textarea id="groupNames" placeholder="أحمد
+فاطمة
+خالد
+سارة"></textarea>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>طريقة التقسيم:</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="byGroupCount" name="divisionType" value="count" checked>
+                                <label for="byGroupCount">تحديد عدد المجموعات</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="byGroupSize" name="divisionType" value="size">
+                                <label for="byGroupSize">تحديد حجم المجموعة</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="division-controls">
+                        <div class="input-group">
+                            <label for="groupCount">عدد المجموعات:</label>
+                            <input type="number" id="groupCount" min="2" value="2">
+                        </div>
+                        
+                        <div class="input-group" id="groupSizeContainer" style="display: none;">
+                            <label for="groupSize">حجم كل مجموعة:</label>
+                            <input type="number" id="groupSize" min="2" value="3">
+                        </div>
+                    </div>
+                    
+                    <button class="btn" onclick="divideGroups()">تقسيم المجموعات</button>
+                    
+                    <div id="groupResult" class="result-container">
+                        <div class="result-title">
+                            <span>نتائج تقسيم المجموعات</span>
+                            <button onclick="copyResults('groupResult')" style="background: none; border: none; color: var(--primary); cursor: pointer;">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="result-content" id="groupResultContent"></div>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="tool-title">مؤقت المسابقة الذكي</h3>
+                    <p class="tool-description">ضبط مؤقت تنازلي ذكي لمراحل المسابقة المختلفة مع تنبيهات بصرية وسمعية وتأثيرات مبهرة عند انتهاء الوقت.</p>
+                    
+                    <div class="input-group">
+                        <label for="minutes">المدة بالدقائق:</label>
+                        <input type="number" id="minutes" placeholder="أدخل عدد الدقائق" min="1" max="120" value="5">
+                    </div>
+                    
+                    <div class="timer-controls">
+                        <button class="btn" onclick="startTimer()">بدء المؤقت</button>
+                        <button class="btn btn-secondary" onclick="pauseTimer()">إيقاف</button>
+                        <button class="btn btn-secondary" onclick="resetTimer()">إعادة تعيين</button>
+                    </div>
+                    
+                    <div id="timerDisplay" class="timer-display">05:00</div>
+                    
+                    <div id="timerResult" class="result-container">
+                        <div class="result-title">
+                            <span>حالة المؤقت</span>
+                        </div>
+                        <div class="result-content" id="timerResultContent"></div>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3 class="tool-title">مولد الشهادات التلقائي</h3>
+                    <p class="tool-description">إنشاء شهادات مشاركة وفوز احترافية بتصميم مبهر وجاهزة للطباعة مع إمكانية تخصيص البيانات والإعدادات.</p>
+                    
+                    <div class="input-group">
+                        <label for="participantName">اسم المشارك:</label>
+                        <input type="text" id="participantName" placeholder="أدخل اسم المشارك">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="competitionName">اسم المسابقة:</label>
+                        <input type="text" id="competitionName" placeholder="أدخل اسم المسابقة">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="certificateType">نوع الشهادة:</label>
+                        <select id="certificateType">
+                            <option value="participation">شهادة مشاركة</option>
+                            <option value="winner">شهادة فوز</option>
+                            <option value="excellence">شهادة تميز</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn" onclick="generateCertificate()">إنشاء الشهادة</button>
+                    
+                    <div id="certificateResult" class="result-container">
+                        <div class="result-title">
+                            <span>الشهادة المُنشأة</span>
+                            <button onclick="printCertificate()" style="background: none; border: none; color: var(--primary); cursor: pointer;">
+                                <i class="fas fa-print"></i>
+                            </button>
+                        </div>
+                        <div class="result-content" id="certificateResultContent"></div>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <i class="fas fa-vote-yea"></i>
+                    </div>
+                    <h3 class="tool-title">نظام التصويت الجماعي</h3>
+                    <p class="tool-description">إنشاء نظام تصويت تفاعلي يسمح للمشاركين بالتصويت للمرشحين المفضلين مع عرض النتائج بشكل مرئي وجذاب.</p>
+                    
+                    <div class="input-group">
+                        <label for="candidates">أسماء المرشحين (كل اسم في سطر):</label>
+                        <textarea id="candidates" placeholder="المرشح الأول
+المرشح الثاني
+المرشح الثالث"></textarea>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="maxVotes">الحد الأقصى للتصويت لكل مشارك:</label>
+                        <input type="number" id="maxVotes" min="1" value="1">
+                    </div>
+                    
+                    <button class="btn" onclick="setupVoting()">إنشاء نظام التصويت</button>
+                    
+                    <div id="votingResult" class="result-container">
+                        <div class="result-title">
+                            <span>نتائج التصويت</span>
+                            <button onclick="copyResults('votingResult')" style="background: none; border: none; color: var(--primary); cursor: pointer;">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="result-content" id="votingResultContent"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured-section">
+            <h2 class="section-title">مميزات المنصة الاستثنائية</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <i class="fas fa-bolt"></i>
+                    <h3>سريعة فائقة السرعة</h3>
+                    <p>أداء مبهر وسرعة فائقة في معالجة البيانات وعرض النتائج</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>آمنة وخاصة تماماً</h3>
+                    <p>جميع العمليات تتم على جهازك دون إرسال أي بيانات للخوادم</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>متجاوبة بأناقة</h3>
+                    <p>تصميم متكامل يعمل بسلاسة على جميع الأجهزة والشاشات</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-gem"></i>
+                    <h3>مجانية بالكامل</h3>
+                    <p>لا توجد أي رسوم أو اشتراكات مع الحفاظ على الجودة الاحترافية</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-magic"></i>
+                    <h3>تأثيرات بصرية مبهرة</h3>
+                    <p>تصميم غني بالتأثيرات البصرية التي تبهِر المستخدمين</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-infinity"></i>
+                    <h3>لا تحتاج اتصالاً</h3>
+                    <p>تعمل كاملة دون الحاجة إلى اتصال بالإنترنت بعد التحميل</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>© 2025 صانع القرار العادل - منصة التحكيم الذكية المتكاملة</p>
+        <p>تم التطوير باستخدام أحدث تقنيات الويب - يعمل بكفاءة دون اتصال بالإنترنت</p>
+    </footer>
+
+    <script>
+        // جميع الدوال والكود البرمجي الأصلي يبقى كما هو
+        let timerInterval;
+        let timerRunning = false;
+        let timeLeft = 0;
+        let votes = {};
+
+        document.querySelectorAll('input[name="divisionType"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'count') {
+                    document.getElementById('groupCount').parentElement.style.display = 'block';
+                    document.getElementById('groupSizeContainer').style.display = 'none';
+                } else {
+                    document.getElementById('groupCount').parentElement.style.display = 'none';
+                    document.getElementById('groupSizeContainer').style.display = 'block';
+                }
+            });
+        });
+
+        document.getElementById('competitionType').addEventListener('change', function() {
+            if (this.value === 'custom') {
+                document.getElementById('customCriteriaContainer').style.display = 'block';
+            } else {
+                document.getElementById('customCriteriaContainer').style.display = 'none';
+            }
+        });
+
+        function drawWinners() {
+            const namesText = document.getElementById('names').value;
+            const winnersCount = parseInt(document.getElementById('winnersCount').value);
+            
+            if (!namesText.trim()) {
+                alert('يرجى إدخال قائمة الأسماء أولاً');
+                return;
+            }
+            
+            const names = namesText.split('\n')
+                .map(name => name.trim())
+                .filter(name => name !== '');
+            
+            if (names.length < winnersCount) {
+                alert('عدد الفائزين المطلوب أكبر من عدد الأسماء المدخلة');
+                return;
+            }
+            
+            const availableNames = [...names];
+            const winners = [];
+            
+            for (let i = 0; i < winnersCount; i++) {
+                if (availableNames.length === 0) break;
+                
+                const randomIndex = Math.floor(Math.random() * availableNames.length);
+                winners.push(availableNames[randomIndex]);
+                availableNames.splice(randomIndex, 1);
+            }
+            
+            let resultHTML = '';
+            if (winners.length === 1) {
+                resultHTML = `<div class="winner">${winners[0]}</div>`;
+                createConfetti();
+            } else {
+                resultHTML = '<ol style="padding-right: 1.5rem;">';
+                winners.forEach((winner, index) => {
+                    resultHTML += `<li style="margin-bottom: 0.5rem; font-size: 1.2rem; padding: 0.5rem; background: ${index === 0 ? 'rgba(255,215,0,0.2)' : '#f9f9f9'}; border-radius: 5px;">${winner} ${index === 0 ? '👑' : ''}</li>`;
+                });
+                resultHTML += '</ol>';
+                if (winners.length > 1) createConfetti();
+            }
+            
+            document.getElementById('nameResultContent').innerHTML = resultHTML;
+            document.getElementById('nameResult').style.display = 'block';
+        }
+
+        function generateCriteria() {
+            const competitionType = document.getElementById('competitionType').value;
+            
+            let criteria = [];
+            let totalPoints = 100;
+            
+            if (competitionType === 'custom') {
+                const customCriteriaText = document.getElementById('customCriteria').value;
+                if (!customCriteriaText.trim()) {
+                    alert('يرجى إدخال المعايير المخصصة أولاً');
+                    return;
+                }
+                
+                criteria = customCriteriaText.split('\n')
+                    .map(item => item.trim())
+                    .filter(item => item !== '');
+                
+                const pointsPerCriteria = Math.floor(totalPoints / criteria.length);
+                criteria = criteria.map(item => {
+                    return { name: item, points: pointsPerCriteria };
+                });
+                
+                const currentTotal = criteria.reduce((sum, item) => sum + item.points, 0);
+                if (currentTotal < totalPoints) {
+                    criteria[0].points += (totalPoints - currentTotal);
+                }
+            } else {
+                switch(competitionType) {
+                    case 'art':
+                        criteria = [
+                            { name: 'الإبداع والأصالة', points: 30 },
+                            { name: 'التقنية والإتقان', points: 25 },
+                            { name: 'التناسق والانسجام', points: 20 },
+                            { name: 'توصيل الفكرة أو الرسالة', points: 15 },
+                            { name: 'الجهد والتفاصيل', points: 10 }
+                        ];
+                        break;
+                    case 'science':
+                        criteria = [
+                            { name: 'الدقة العلمية', points: 30 },
+                            { name: 'منهجية البحث', points: 25 },
+                            { name: 'التحليل والاستنتاج', points: 20 },
+                            { name: 'الأصالة والابتكار', points: 15 },
+                            { name: 'العرض والتوثيق', points: 10 }
+                        ];
+                        break;
+                    case 'sports':
+                        criteria = [
+                            { name: 'المهارة والتقنية', points: 40 },
+                            { name: 'اللياقة البدنية', points: 25 },
+                            { name: 'الروح الرياضية', points: 15 },
+                            { name: 'الإستراتيجية والتخطيط', points: 10 },
+                            { name: 'التطور والتحسن', points: 10 }
+                        ];
+                        break;
+                    case 'tech':
+                        criteria = [
+                            { name: 'جودة الكود أو التصميم', points: 30 },
+                            { name: 'الأداء والكفاءة', points: 25 },
+                            { name: 'واجهة المستخدم والتجربة', points: 20 },
+                            { name: 'الابتكار والحلول المبدعة', points: 15 },
+                            { name: 'التوثيق والشرح', points: 10 }
+                        ];
+                        break;
+                    case 'presentation':
+                        criteria = [
+                            { name: 'وضوح المحتوى وتنظيمه', points: 25 },
+                            { name: 'أسلوب العرض والتقديم', points: 25 },
+                            { name: 'التفاعل مع الجمهور', points: 20 },
+                            { name: 'جودة الوسائط المستخدمة', points: 15 },
+                            { name: 'التوقيت والالتزام بالزمن', points: 15 }
+                        ];
+                        break;
+                }
+            }
+            
+            let resultHTML = '<div class="criteria-list">';
+            criteria.forEach(item => {
+                resultHTML += `
+                    <div class="criteria-item">
+                        <span>${item.name}</span>
+                        <span style="font-weight: bold; color: var(--accent);">${item.points} نقطة</span>
+                    </div>
+                `;
+            });
+            resultHTML += `
+                <div class="criteria-item" style="border-top: 2px solid var(--primary); margin-top: 0.5rem; padding-top: 0.5rem;">
+                    <span style="font-weight: bold;">المجموع</span>
+                    <span style="font-weight: bold; color: var(--primary);">${totalPoints} نقطة</span>
+                </div>
+            `;
+            resultHTML += '</div>';
+            
+            document.getElementById('criteriaResultContent').innerHTML = resultHTML;
+            document.getElementById('criteriaResult').style.display = 'block';
+        }
+
+        function divideGroups() {
+            const namesText = document.getElementById('groupNames').value;
+            const divisionType = document.querySelector('input[name="divisionType"]:checked').value;
+            
+            if (!namesText.trim()) {
+                alert('يرجى إدخال قائمة الأسماء أولاً');
+                return;
+            }
+            
+            const names = namesText.split('\n')
+                .map(name => name.trim())
+                .filter(name => name !== '');
+            
+            if (names.length < 2) {
+                alert('يرجى إدخال اسمين على الأقل');
+                return;
+            }
+            
+            let groups = [];
+            
+            if (divisionType === 'count') {
+                const groupCount = parseInt(document.getElementById('groupCount').value);
+                
+                if (groupCount < 2 || groupCount > names.length) {
+                    alert('عدد المجموعات يجب أن يكون بين 2 و ' + names.length);
+                    return;
+                }
+                
+                for (let i = 0; i < groupCount; i++) {
+                    groups.push([]);
+                }
+                
+                const shuffledNames = [...names].sort(() => Math.random() - 0.5);
+                
+                shuffledNames.forEach((name, index) => {
+                    groups[index % groupCount].push(name);
+                });
+            } else {
+                const groupSize = parseInt(document.getElementById('groupSize').value);
+                
+                if (groupSize < 2 || groupSize > names.length) {
+                    alert('حجم المجموعة يجب أن يكون بين 2 و ' + names.length);
+                    return;
+                }
+                
+                const groupCount = Math.ceil(names.length / groupSize);
+                
+                for (let i = 0; i < groupCount; i++) {
+                    groups.push([]);
+                }
+                
+                const shuffledNames = [...names].sort(() => Math.random() - 0.5);
+                
+                shuffledNames.forEach((name, index) => {
+                    groups[Math.floor(index / groupSize)].push(name);
+                });
+            }
+            
+            let resultHTML = '';
+            groups.forEach((group, index) => {
+                if (group.length > 0) {
+                    resultHTML += `
+                        <div class="group">
+                            <div class="group-title">المجموعة ${index + 1} (${group.length} عضو)</div>
+                            <ol style="padding-right: 1.5rem;">
+                    `;
+                    
+                    group.forEach(member => {
+                        resultHTML += `<li style="margin-bottom: 0.25rem;">${member}</li>`;
+                    });
+                    
+                    resultHTML += `
+                            </ol>
+                        </div>
+                    `;
+                }
+            });
+            
+            document.getElementById('groupResultContent').innerHTML = resultHTML;
+            document.getElementById('groupResult').style.display = 'block';
+        }
+
+        function clearNames() {
+            document.getElementById('names').value = '';
+            document.getElementById('nameResult').style.display = 'none';
+        }
+
+        function copyResults(resultId) {
+            const resultContent = document.getElementById(resultId + 'Content');
+            const textToCopy = resultContent.innerText || resultContent.textContent;
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const originalTitle = document.querySelector(`#${resultId} .result-title span`).textContent;
+                document.querySelector(`#${resultId} .result-title span`).textContent = 'تم نسخ النتائج بنجاح!';
+                
+                setTimeout(() => {
+                    document.querySelector(`#${resultId} .result-title span`).textContent = originalTitle;
+                }, 2000);
+            }).catch(err => {
+                alert('فشل في نسخ النتائج: ' + err);
+            });
+        }
+
+        function startTimer() {
+            if (timerRunning) return;
+            
+            const minutes = parseInt(document.getElementById('minutes').value) || 5;
+            timeLeft = minutes * 60;
+            timerRunning = true;
+            
+            updateTimerDisplay();
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timerRunning = false;
+                    document.getElementById('timerResultContent').innerHTML = '<div class="winner">انتهى الوقت! ⏰</div>';
+                    document.getElementById('timerResult').style.display = 'block';
+                    createConfetti();
+                    
+                    try {
+                        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                        const oscillator = audioContext.createOscillator();
+                        const gainNode = audioContext.createGain();
+                        
+                        oscillator.connect(gainNode);
+                        gainNode.connect(audioContext.destination);
+                        
+                        oscillator.frequency.value = 800;
+                        oscillator.type = 'sine';
+                        
+                        gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+                        
+                        oscillator.start(audioContext.currentTime);
+                        oscillator.stop(audioContext.currentTime + 1);
+                    } catch (e) {
+                        console.log("لا يمكن تشغيل الصوت: " + e);
+                    }
+                }
+            }, 1000);
+            
+            document.getElementById('timerResultContent').innerHTML = '<div style="color: var(--success);">المؤقت يعمل...</div>';
+            document.getElementById('timerResult').style.display = 'block';
+        }
+
+        function pauseTimer() {
+            if (timerRunning) {
+                clearInterval(timerInterval);
+                timerRunning = false;
+                document.getElementById('timerResultContent').innerHTML = '<div style="color: var(--warning);">المؤقت متوقف</div>';
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            const minutes = parseInt(document.getElementById('minutes').value) || 5;
+            timeLeft = minutes * 60;
+            updateTimerDisplay();
+            document.getElementById('timerResult').style.display = 'none';
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timerDisplay').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeLeft < 60) {
+                document.getElementById('timerDisplay').style.color = 'var(--warning)';
+            } else {
+                document.getElementById('timerDisplay').style.color = '';
+            }
+        }
+
+        function generateCertificate() {
+            const participantName = document.getElementById('participantName').value.trim();
+            const competitionName = document.getElementById('competitionName').value.trim();
+            const certificateType = document.getElementById('certificateType').value;
+            
+            if (!participantName || !competitionName) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+            
+            let title = '';
+            let description = '';
+            
+            switch(certificateType) {
+                case 'participation':
+                    title = 'شهادة مشاركة';
+                    description = 'تقديراً للمشاركة الفعالة والجهود المميزة في المسابقة';
+                    break;
+                case 'winner':
+                    title = 'شهادة فوز';
+                    description = 'تقديراً للفوز المشرف والتميز الملحوظ في المسابقة';
+                    break;
+                case 'excellence':
+                    title = 'شهادة تميز';
+                    description = 'تقديراً للأداء المتميز والإبداع الملحوظ في المسابقة';
+                    break;
+            }
+            
+            const certificateHTML = `
+                <div class="certificate">
+                    <h2>${title}</h2>
+                    <p>تهدف هذه الشهادة إلى</p>
+                    <p>${description}</p>
+                    <h3>${participantName}</h3>
+                    <p>في ${competitionName}</p>
+                    <p>تم منح هذه الشهادة في ${new Date().toLocaleDateString('ar-EG')}</p>
+                    <p>تقديراً للجهود والإنجازات المميزة</p>
+                </div>
+            `;
+            
+            document.getElementById('certificateResultContent').innerHTML = certificateHTML;
+            document.getElementById('certificateResult').style.display = 'block';
+        }
+
+        function printCertificate() {
+            const certificateElement = document.getElementById('certificateResultContent');
+            const originalContents = document.body.innerHTML;
+            
+            document.body.innerHTML = certificateElement.innerHTML;
+            window.print();
+            document.body.innerHTML = originalContents;
+        }
+
+        function setupVoting() {
+            const candidatesText = document.getElementById('candidates').value;
+            const maxVotes = parseInt(document.getElementById('maxVotes').value);
+            
+            if (!candidatesText.trim()) {
+                alert('يرجى إدخال قائمة المرشحين أولاً');
+                return;
+            }
+            
+            const candidates = candidatesText.split('\n')
+                .map(name => name.trim())
+                .filter(name => name !== '');
+            
+            votes = {};
+            candidates.forEach(candidate => {
+                votes[candidate] = 0;
+            });
+            
+            let votingHTML = `
+                <p>الحد الأقصى للتصويت: ${maxVotes} صوت${maxVotes > 1 ? ' لكل مشارك' : ''}</p>
+                <div style="margin: 1.5rem 0;">
+            `;
+            
+            candidates.forEach(candidate => {
+                votingHTML += `
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.8rem; border-bottom: 1px solid #eee;">
+                        <span>${candidate}</span>
+                        <div>
+                            <span style="margin-left: 1rem; font-weight: bold;">${votes[candidate]} صوت</span>
+                            <button onclick="castVote('${candidate}')" style="background: var(--primary); color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">تصويت</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            votingHTML += `
+                </div>
+                <button class="btn" onclick="showVotingResults()">عرض نتائج التصويت</button>
+            `;
+            
+            document.getElementById('votingResultContent').innerHTML = votingHTML;
+            document.getElementById('votingResult').style.display = 'block';
+        }
+
+        function castVote(candidate) {
+            votes[candidate]++;
+            
+            const voteElements = document.querySelectorAll('#votingResultContent span');
+            voteElements.forEach(element => {
+                if (element.textContent.includes(votes[candidate] - 1)) {
+                    element.textContent = `${votes[candidate]} صوت`;
+                }
+            });
+            
+            const button = event.target;
+            button.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                button.style.transform = 'scale(1)';
+            }, 150);
+        }
+
+        function showVotingResults() {
+            const candidates = Object.keys(votes);
+            const totalVotes = Object.values(votes).reduce((a, b) => a + b, 0);
+            
+            if (totalVotes === 0) {
+                alert('لم يتم الإدلاء بأي أصوات بعد');
+                return;
+            }
+            
+            const sortedCandidates = candidates.sort((a, b) => votes[b] - votes[a]);
+            
+            let resultsHTML = '<div style="margin-top: 1.5rem;">';
+            
+            if (totalVotes > 0) {
+                resultsHTML += `<h4 style="text-align: center; margin-bottom: 1.5rem;">إجمالي الأصوات: ${totalVotes}</h4>`;
+            }
+            
+            sortedCandidates.forEach((candidate, index) => {
+                const percentage = totalVotes > 0 ? ((votes[candidate] / totalVotes) * 100).toFixed(1) : 0;
+                resultsHTML += `
+                    <div style="margin-bottom: 1rem; padding: 1rem; background: white; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>${index + 1}. ${candidate}</span>
+                            <span style="font-weight: bold;">${votes[candidate]} صوت (${percentage}%)</span>
+                        </div>
+                        <div style="height: 10px; background: #e9ecef; border-radius: 5px; overflow: hidden;">
+                            <div style="height: 100%; background: var(--primary); width: ${percentage}%;"></div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            resultsHTML += '</div>';
+            
+            document.getElementById('votingResultContent').innerHTML = resultsHTML;
+            
+            if (votes[sortedCandidates[0]] > 0) {
+                createConfetti();
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#4361ee', '#3a0ca3', '#7209b7', '#4cc9f0', '#f72585'];
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = Math.random() * 12 + 6 + 'px';
+                confetti.style.height = Math.random() * 12 + 6 + 'px';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                document.body.appendChild(confetti);
+                
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                });
+                
+                animation.onfinish = () => {
+                    confetti.remove();
+                };
+            }
+        }
+
+        window.onload = function() {
+            resetTimer();
+        };
+    </script>
+</body>
+</html>
